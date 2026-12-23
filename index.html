@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Guía para Vecinos · Condominio Mar Negro | DOXUS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --doxus-blue: #262a36;
+            --doxus-yellow: #Ffbc06;
+            --doxus-yellow-hover: #e5a800;
+            --bg-light-gray: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #e9ecef;
+            --text-slate: #5a6275;
+            --text-charcoal: #1e212b;
+            --radius-card: 1.5rem;
+            --radius-sub: 1rem;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light-gray);
+            color: var(--text-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--bg-light-gray);
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        /* PANTALLA DE ACCESO (LOCK SCREEN) */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background-color: rgba(38, 42, 54, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .lock-logo-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #262a36;
+            border-radius: 1rem;
+            padding: 1.1rem 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #lock-screen.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .lock-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.75rem 2.25rem;
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rounded {
+            border-radius: 0.5rem;
+        }
+
+        .logo-fallback {
+            background-color: var(--doxus-yellow);
+            color: #000000;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .lock-logo-fallback {
+            width: 56px;
+            height: 56px;
+            font-size: 1.75rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .lock-title {
+            color: var(--doxus-blue);
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .lock-subtitle {
+            color: var(--text-slate);
+            font-size: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .lock-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-charcoal);
+            text-align: center;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .lock-input:focus {
+            border-color: var(--doxus-yellow);
+            box-shadow: 0 0 0 3px rgba(255, 188, 6, 0.2);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 0.95rem 1.25rem;
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border: none;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lock-btn:hover {
+            background-color: var(--doxus-yellow-hover);
+            transform: translateY(-1px);
+        }
+
+        .lock-error {
+            color: #dc2626;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
+            min-height: 1.2rem;
+        }
+
+        /* BARRA DE NAVEGACIÓN SUPERIOR */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--doxus-blue);
+            border-bottom: 3px solid var(--doxus-yellow);
+            padding: 0.85rem 1.5rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-logo-img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-logo-fallback {
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+        }
+
+        .footer-logos-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .partner-logo-footer {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .partner-badge-fallback {
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 0.4rem;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: var(--transition);
+            padding: 0.35rem 0.5rem;
+            border-radius: 0.4rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--doxus-yellow);
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        /* HERO HEADER */
+        .hero-header {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            padding: 4rem 1.5rem 4.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--doxus-yellow);
+            background-color: rgba(255, 188, 6, 0.1);
+            color: var(--doxus-yellow);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        .hero-title {
+            font-weight: 900;
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--bg-white);
+            margin-bottom: 1.25rem;
+            max-width: 920px;
+        }
+
+        .hero-desc {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 1.05rem;
+            max-width: 840px;
+            margin-bottom: 2.25rem;
+            font-weight: 400;
+        }
+
+        .hero-meta-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--doxus-yellow);
+            font-weight: 700;
+        }
+
+        .meta-value {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--bg-white);
+        }
+
+        /* CONTENEDOR PRINCIPAL Y TARJETAS DE PRESENTACIÓN */
+        .main-content {
+            max-width: 1200px;
+            margin: -2rem auto 4rem;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card-presentation {
+            background-color: var(--bg-white);
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            padding: 2.25rem;
+            position: relative;
+            scroll-margin-top: 5.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .title-accent-bar {
+            width: 6px;
+            height: 28px;
+            background-color: var(--doxus-yellow);
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--doxus-blue);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--doxus-blue);
+            opacity: 0.4;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-intro {
+            color: var(--text-slate);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* APARTADO 01: HOJA DE RUTA */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.25rem;
+        }
+
+        .roadmap-step {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .roadmap-step:hover {
+            border-color: var(--doxus-yellow);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-weight: 900;
+            font-size: 0.9rem;
+            border-radius: 0.6rem;
+        }
+
+        .step-title {
+            font-weight: 800;
+            font-size: 1.02rem;
+            color: var(--doxus-blue);
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        /* APARTADO 02: ACORDEONES Y DESGLOSE MODULAR */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sub);
+            overflow: hidden;
+            background-color: var(--bg-white);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background-color: var(--bg-light-gray);
+            border: none;
+            padding: 1.15rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f3f5;
+        }
+
+        .accordion-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-id {
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.4rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .accordion-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--doxus-blue);
+        }
+
+        .accordion-chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-slate);
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+            background-color: var(--doxus-yellow);
+            color: var(--doxus-blue);
+            border-color: var(--doxus-yellow);
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        .subcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 1rem;
+        }
+
+        .subcard {
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 0.85rem;
+            padding: 1.2rem;
+        }
+
+        .subcard-full {
+            grid-column: 1 / -1;
+            border-left: 4px solid var(--doxus-yellow);
+        }
+
+        .subcard-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-slate);
+            margin-bottom: 0.45rem;
+        }
+
+        .subcard-value {
+            font-size: 0.93rem;
+            color: var(--text-charcoal);
+        }
+
+        .subcard-value strong {
+            color: var(--doxus-blue);
+        }
+
+        .subcard-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+        }
+
+        .subcard-list li {
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        .subcard-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--doxus-yellow);
+        }
+
+        .critical-note {
+            margin-top: 1.75rem;
+            background-color: var(--bg-light-gray);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--doxus-yellow);
+            border-radius: 0.85rem;
+            padding: 1.25rem;
+        }
+
+        .critical-note-title {
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--doxus-blue);
+            margin-bottom: 0.45rem;
+        }
+
+        .critical-note-text {
+            font-size: 0.88rem;
+            color: var(--text-charcoal);
+        }
+
+        @media (max-width: 1100px) {
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+        }
+
+        /* APARTADO 05: INVENTARIO DE DOCUMENTOS */
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 680px;
+        }
+
+        .doc-table thead th {
+            background-color: var(--bg-light-gray);
+            color: var(--doxus-blue);
+            font-weight: 800;
+            text-align: left;
+            padding: 0.95rem 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .doc-table tbody td {
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .doc-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .doc-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            background-color: var(--doxus-blue);
+            color: var(--doxus-yellow);
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.35rem;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background-color: rgba(255, 188, 6, 0.2);
+            color: var(--doxus-blue);
+            white-space: nowrap;
+        }
+
+        /* PIE DE PÁGINA INSTITUCIONAL */
+
+        .site-footer {
+            background-color: var(--doxus-blue);
+            color: var(--bg-white);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+        }
+
+        .footer-logo-fallback {
+            width: 44px;
+            height: 44px;
+            font-size: 1.45rem;
+        }
+
+        .footer-texts {
+            max-width: 720px;
+            text-align: right;
+            margin-left: auto;
+        }
+
+        .footer-signature {
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--doxus-yellow);
+            margin-bottom: 0.45rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.72rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 768px) {
+            .card-presentation {
+                padding: 1.5rem;
+            }
+            .footer-texts {
+                text-align: left;
+                margin-left: 0;
+            }
+            .nav-container {
+                gap: 0.75rem;
+            }
+            .nav-links {
+                gap: 0.65rem;
+                flex: 1 1 auto;
+                min-width: 0;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                justify-content: flex-start;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                white-space: nowrap;
+                flex: 0 0 auto;
+            }
+            .nav-links a {
+                font-size: 0.72rem;
+                padding: 0.25rem 0.4rem;
+            }
+        }
+
+        /* ESTILOS PROPIOS DE ESTA GUÍA */
+        section[id] { scroll-margin-top: 90px; }
+        button:focus-visible, a:focus-visible { outline: 3px solid var(--doxus-yellow); outline-offset: 2px; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; }
+        .panel { background-color: var(--bg-light-gray); border: 1px solid var(--border-color); border-radius: var(--radius-sub); padding: 1.5rem; }
+        .panel h3 { font-weight: 800; font-size: 1.02rem; color: var(--doxus-blue); }
+        .panel-sub { font-size: 0.85rem; color: var(--text-slate); margin-bottom: 1.25rem; }
+        .donut-wrap { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .donut-legend { flex: 1 1 170px; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.88rem; font-weight: 600; }
+        .legend-row { display: flex; align-items: flex-start; gap: 0.55rem; }
+        .dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; margin-top: 0.3rem; }
+        .bar-list { display: flex; flex-direction: column; gap: 0.9rem; }
+        .bar-label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .bar-label span:last-child { white-space: nowrap; }
+        .bar-track { position: relative; height: 12px; background: var(--border-color); border-radius: 999px; overflow: hidden; }
+        .bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+        .rules-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-sub); }
+        .rules-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+        .rules-table th { background-color: var(--doxus-blue); color: #ffffff; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.9rem 1.1rem; }
+        .rules-table td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        .rules-table tr:last-child td { border-bottom: none; }
+        .rules-table td:first-child { white-space: nowrap; color: var(--doxus-blue); }
+        .rules-table td:nth-child(2) { font-weight: 600; min-width: 200px; }
+        .badge-id.warn { background-color: rgba(255, 188, 6, 0.3); color: var(--doxus-blue); }
+        .answer { background-color: rgba(255, 188, 6, 0.12); }
+        .tag-pill { display: inline-block; align-self: flex-start; margin-top: auto; background-color: rgba(255, 188, 6, 0.25); color: var(--doxus-blue); font-size: 0.78rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px; }
+        .units-box { margin-top: 1.75rem; background-color: var(--doxus-blue); color: #ffffff; border: 2px solid var(--doxus-yellow); border-radius: var(--radius-sub); padding: 1.75rem; }
+        .units-box h3 { font-weight: 900; font-size: 1.2rem; line-height: 1.3; margin-bottom: 1rem; }
+        .units-toggle { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+        .units-btn { border: 1px solid rgba(255, 255, 255, 0.3); background: transparent; color: #ffffff; font-family: inherit; font-weight: 700; font-size: 0.82rem; padding: 0.6rem 1rem; border-radius: 0.6rem; cursor: pointer; }
+        .units-btn.active { background-color: var(--doxus-yellow); border-color: var(--doxus-yellow); color: var(--doxus-blue); }
+        .units-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.15rem; }
+        .unit-tile { padding: 0.8rem 0; text-align: center; border-radius: 0.6rem; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.78rem; font-weight: 800; color: rgba(255, 255, 255, 0.65); transition: var(--transition); }
+        .unit-tile.needed { background-color: var(--doxus-yellow); border-color: var(--doxus-yellow); color: var(--doxus-blue); }
+        .units-caption { font-size: 0.93rem; color: rgba(255, 255, 255, 0.9); }
+        @media (max-width: 640px) {
+            .card-presentation { padding: 1.6rem 1.15rem; }
+            .main-content { padding: 0 1rem; }
+            .units-box { padding: 1.4rem 1.1rem; }
+            .units-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .rules-table thead { display: none; }
+            .rules-table, .rules-table tbody, .rules-table tr, .rules-table td { display: block; }
+            .rules-table tr { padding: 1rem 1.1rem; border-bottom: 1px solid var(--border-color); }
+            .rules-table tr:last-child { border-bottom: none; }
+            .rules-table td { padding: 0.1rem 0; border: none; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO (LOCK SCREEN) -->
+    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-card">
+            <div class="logo-wrapper lock-logo-card">
+                <img src="logo.png" alt="DOXUS" style="height:56px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback lock-logo-fallback" style="display:none;">D</div>
+            </div>
+            <h1 id="lock-title" class="lock-title">CONDOMINIO MAR NEGRO</h1>
+            <p class="lock-subtitle">Ingresa la contraseña para ver la guía de vecinos.</p>
+            <form id="lock-form" class="lock-input-group" autocomplete="off" novalidate>
+                <input type="password" id="lock-password" class="lock-input" placeholder="CONTRASEÑA" aria-label="Contraseña">
+                <button type="submit" class="lock-btn">Entrar a la guía</button>
+            </form>
+            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <a href="#" class="logo-wrapper" aria-label="Inicio DOXUS">
+                <img src="logo.png" alt="DOXUS" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="rounded logo-fallback nav-logo-fallback" style="display:none;">D</div>
+            </a>
+            <nav class="nav-links" aria-label="Navegación de apartados">
+                <a href="#apartado-01">01. Resumen</a>
+                <a href="#apartado-02">02. Reglamento</a>
+                <a href="#apartado-03">03. Punto por punto</a>
+                <a href="#apartado-04">04. Asambleas</a>
+                <a href="#apartado-05">05. Los 4 pasos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="hero-header">
+        <div class="hero-container">
+            <div class="hero-pill"><span class="hero-pill-dot"></span><span>GUÍA PARA VECINOS · CONDOMINIO MAR NEGRO</span></div>
+            <h1 class="hero-title">¿Qué sí vale y qué no en nuestro reglamento?</h1>
+            <p class="hero-desc">Explicación sencilla, visual y sin palabras complicadas sobre las reglas del condominio y cómo nos ponemos de acuerdo en las reuniones de vecinos.</p>
+            <div class="hero-meta-strip">
+                <div class="meta-item"><span class="meta-label">Emisión</span><span class="meta-value">23 dic 2026</span></div>
+                <div class="meta-item"><span class="meta-label">Reglamento analizado</span><span class="meta-value">Escritura 54,669 · 4 may 1988</span></div>
+                <div class="meta-item"><span class="meta-label">Condominio</span><span class="meta-value">18 unidades (UP1 a UP18)</span></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section id="apartado-01" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group"><span class="title-accent-bar"></span><h2 class="card-title">Resumen en Gráficos</h2></div>
+                <span class="section-tag">APARTADO 01</span>
+            </div>
+            <p class="section-intro">En Jalisco, la ley actual está por encima de los reglamentos viejos. Así se ve el diagnóstico de las reglas revisadas:</p>
+            <div class="two-col">
+                <div class="panel"><h3>¿Qué tan vigente está el reglamento?</h3><p class="panel-sub">De los 7 puntos principales analizados</p>
+                    <div class="donut-wrap"><svg width="130" height="130" viewBox="0 0 130 130" role="img" aria-label="5 puntos con reglas vencidas o ilegales y 2 que piden ajuste técnico">
+                                <circle cx="65" cy="65" r="50" fill="none" stroke="#e9ecef" stroke-width="18"></circle>
+                                <!-- 5 de 7 requieren cambio o son inválidos (~71%) -->
+                                <circle cx="65" cy="65" r="50" fill="none" stroke="#262a36" stroke-width="18"
+                                    stroke-dasharray="224 314" stroke-dashoffset="0" transform="rotate(-90 65 65)"></circle>
+                                <!-- 2 de 7 requieren ajuste o cuidado (~29%) -->
+                                <circle cx="65" cy="65" r="50" fill="none" stroke="#Ffbc06" stroke-width="18"
+                                    stroke-dasharray="90 314" stroke-dashoffset="-224" transform="rotate(-90 65 65)"></circle>
+                                <text x="65" y="61" text-anchor="middle" font-size="22" font-weight="900" fill="#262a36">7/7</text>
+                                <text x="65" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#5a6270">PUNTOS</text>
+                            </svg>
+                        <div class="donut-legend">
+                            <div class="legend-row"><span class="dot" style="background:#262a36;"></span><span>5 puntos con reglas vencidas o ilegales</span></div>
+                            <div class="legend-row"><span class="dot" style="background:#Ffbc06;"></span><span>2 puntos que piden ajuste técnico</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel"><h3>Plazos que pide la ley</h3><p class="panel-sub">Días, todos en la misma escala (0 a 90)</p>
+                    <div class="bar-list">
+                        <div><div class="bar-label"><span>Reunión Normal (Ordinaria)</span><span>15 días</span></div><div class="bar-track"><div class="bar-fill" style="left:0.0%; width:16.7%; background:#Ffbc06;"></div></div></div>
+                        <div><div class="bar-label"><span>Reunión Especial (Cambiar reglamento)</span><span>20 días</span></div><div class="bar-track"><div class="bar-fill" style="left:0.0%; width:22.2%; background:#262a36;"></div></div></div>
+                        <div><div class="bar-label"><span>Espera para 2da reunión</span><span>7 a 15 días</span></div><div class="bar-track"><div class="bar-fill" style="left:7.8%; width:8.9%; background:#5a6275;"></div></div></div>
+                        <div><div class="bar-label"><span>Firmas de ausentes</span><span>30 días</span></div><div class="bar-track"><div class="bar-fill" style="left:0.0%; width:33.3%; background:#262a36;"></div></div></div>
+                        <div><div class="bar-label"><span>Atraso para demandar</span><span>90 días</span></div><div class="bar-track"><div class="bar-fill" style="left:0.0%; width:100.0%; background:#262a36;"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="apartado-02" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group"><span class="title-accent-bar"></span><h2 class="card-title">El Reglamento, Artículo por Artículo</h2></div>
+                <span class="section-tag">APARTADO 02</span>
+            </div>
+            <p class="section-intro"><strong>Escritura Pública 54,669 — 4 de mayo de 1988.</strong> Compendio sinóptico de la <em>Guía Integral y Análisis Estructural del Reglamento de Condominio</em> traducido al lenguaje ciudadano (Art. 986 del Código Civil y Ley de Condominio).</p>
+            <div class="rules-wrap">
+                <table class="rules-table">
+                    <thead><tr><th>Artículo</th><th>Descripción General (Lenguaje Común)</th><th>Puntos Específicos que Aborda</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Art. 1–2</strong></td><td>Fundamentos y nombres cortos</td><td>Sustento en el Art. 986 del Código Civil y Ley de Condominio. Define "Ley de Condominio" y "Escritura Constitutiva".</td></tr>
+                        <tr><td><strong>Art. 3</strong></td><td>Obligatoriedad del reglamento</td><td>Obliga a todo comprador, dueño u ocupante de departamentos, casas o locales a respetar la Escritura y este reglamento.</td></tr>
+                        <tr><td><strong>Art. 4</strong></td><td>Reglas para cambiar el reglamento</td><td>Requiere mínimo <strong>75% de los votos</strong> del valor total del condominio para cambios de destino, construcciones, valores o bienes comunes.</td></tr>
+                        <tr><td><strong>Art. 5</strong></td><td>Terminación del régimen</td><td>Requiere voto <strong>unánime (100%)</strong>. Solo procede en casos de destrucción, ruina y reconstrucción.</td></tr>
+                        <tr><td><strong>Art. 6–10</strong></td><td>Datos técnicos y división del edificio</td><td>Ubicación, linderos, uso permitido y porcentajes están en la Escritura. Divide estrictamente en propiedad común y propiedad individual.</td></tr>
+                        <tr><td><strong>Art. 11–13</strong></td><td>Pisos, paredes, tuberías y jaulas de azotea</td><td>Techos-pisos y muros entre vecinos son comunes compartidos. Propiedad privada incluye espacio interior, cristales (sin manguetería), revestimientos de pisos y jaula de tendido en azotea. Prohibido cambiar vidrios por paredes opacas o poner cortinas de acero.</td></tr>
+                        <tr><td><strong>Art. 14–16</strong></td><td>Indivisibilidad de lo común</td><td>Los derechos comunes son proporcionales al valor de la unidad e inseparables de ella: no se pueden vender, gravar ni embargar por separado.</td></tr>
+                        <tr><td><strong>Art. 17–18</strong></td><td>Uso pacífico y libre venta/renta</td><td>El dueño puede vender, rentar o hipotecar sin pedir permiso. Uso tranquilo y ordenado; jaulas de azotea solo para tender ropa.</td></tr>
+                        <tr><td><strong>Art. 19–21</strong></td><td>Obras internas y perforaciones</td><td>Requieren permiso escrito de la Administración y supervisión al perforar muros. Prohibido abrir puertas o ventanas hacia pasillos o fachadas.</td></tr>
+                        <tr><td><strong>Art. 22–25</strong></td><td>Uso de áreas comunes y daños</td><td>No restringir ni encarecer el uso a otros. Cada dueño paga daños causados por él, inquilinos o visitas. Prohibidas actividades peligrosas o molestas.</td></tr>
+                        <tr><td><strong>Art. 26–28</strong></td><td>Estacionamiento e imagen exterior</td><td>Estacionamiento exclusivo de copropietarios (no visitas). Prohibido alterar fachadas o pintura exterior sin <strong>unanimidad (100%)</strong>.</td></tr>
+                        <tr><td><strong>Art. 29–35</strong></td><td>Convivencia diaria y prohibiciones</td><td>Permitir acceso para reparar tubos comunes. Prohibido dejar objetos o jugar en pasillos, tener animales (Art. 31) y tender ropa en ventanas/balcones. Placas requieren permiso. Quejas por escrito al Administrador.</td></tr>
+                        <tr><td><strong>Art. 36–38</strong></td><td>Derecho del tanto (preferencia de compra)</td><td>Si se vende, el inquilino tiene preferencia (10 días para responder tras notificación formal). Si se ignora, puede ejercer retracto en 15 días.</td></tr>
+                        <tr><td><strong>Art. 39–44</strong></td><td>Estructura, impuestos, servicios y seguro</td><td>Prohibido alterar muros de carga. Gravámenes divisibles. Cada dueño paga sus impuestos, luz, gas, agua y debe asegurar su unidad contra incendio, temblor y explosión.</td></tr>
+                        <tr><td><strong>Art. 45–57</strong></td><td>Cuotas y gastos comunes</td><td>Contribución obligatoria según porcentaje. Incluye conservación, sueldos, servicios comunes, limpieza y seguros. Obras urgentes las hace el Administrador; gastos de lujo requieren 75%. No usar áreas comunes no exime de pago.</td></tr>
+                        <tr><td><strong>Art. 58–65</strong></td><td>El Administrador y sus facultades</td><td>Representante legal con poder para administrar, pleitos y cobranzas (fianza obligatoria, excepto bancos). Duración indefinida. Remoción por mayoría o incumplimiento. Responsabilidad solidaria con antecesores si no denuncia irregularidades.</td></tr>
+                        <tr><td><strong>Art. 66–75</strong></td><td>Asambleas, convocatorias y quórums</td><td>Máximo órgano. Voto proporcional (permite carta poder). Ordinarias en enero; Extraordinarias urgentes. Convocatoria en documento único: 1ª (75%), 2ª (51%, 1 hora después), 3ª (con los asistentes, 2 horas después). Grupo con 25% puede exigir convocar en 3 días.</td></tr>
+                        <tr><td><strong>Art. 76–80</strong></td><td>Actas y obligatoriedad</td><td>Libro de Actas firmado y disponible para consulta. Acuerdos obligan a ausentes y disidentes. Si una minoría (25%–49%) bloquea mejoras necesarias, la mayoría puede acudir al Juez.</td></tr>
+                        <tr><td><strong>Art. 81–88</strong></td><td>Sanciones, morosidad y juicios</td><td>Intereses moratorios a tasa bancaria. Desalojo de inquilinos (Art. 83) y remate por 2 meses de mora (Art. 84) exigen 2 pasos: acuerdo escrito del 75% + demanda judicial. Deudas siguen al inmueble (Art. 85). Acta notarizada es Título Ejecutivo (Art. 86).</td></tr>
+                        <tr><td><strong>Art. 89–91</strong></td><td>Destrucción y Comité de Vigilancia</td><td>Destrucción ≥ 75%: división y reparto. Menor al 75%: mayoría decide reconstruir o vender. Comité de Vigilancia según Art. 30 de la Ley.</td></tr>
+                        <tr><td><strong>Trans. 1–3</strong></td><td>Disposiciones transitorias</td><td>1ª Asamblea al venderse el 100%. Otorgantes actúan como administradores provisionales y fijan cuotas temporales hasta la primera asamblea.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="apartado-03" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group"><span class="title-accent-bar"></span><h2 class="card-title">Qué Vale y Qué No, Punto por Punto</h2></div>
+                <span class="section-tag">APARTADO 03</span>
+            </div>
+            <p class="section-intro">Haz clic en cualquier punto para ver qué decía antes, qué dice la ley hoy y qué debemos hacer. Solo se abre un tema a la vez para leerlo con calma.</p>
+            <div class="accordion-list">
+                <div class="accordion-item open">
+                    <button type="button" class="accordion-header" aria-expanded="true" aria-controls="punto-1">
+                        <span class="accordion-header-left"><span class="badge-id">Inválido</span><span class="accordion-title">1. ¿Con cuántos días deben avisarnos de una reunión?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-1">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Avisaban con solo 3, 5 o 10 días de anticipación, sin importar el tema.</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value"><strong>15 días</strong> para reuniones normales y <strong>20 días</strong> para reuniones especiales.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Si avisan con menos días, cualquier vecino puede pedir que se anule lo decidido.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-2">
+                        <span class="accordion-header-left"><span class="badge-id">No vale</span><span class="accordion-title">2. Si no llegan suficientes vecinos, ¿podemos empezar 30 minutos después?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-2">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Decían: "Si no hay quórum, esperamos 30 minutos y arrancamos con los que estén".</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value">Se debe citar para otro día, entre <strong>7 y 15 días después</strong>, y ahí sí se hace con los que lleguen.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Arrancar media hora después ya no es legal y deja los acuerdos sin validez.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-3">
+                        <span class="accordion-header-left"><span class="badge-id warn">Ajustar</span><span class="accordion-title">3. ¿Cuántos votos se necesitan para cambiar el reglamento?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-3">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Pedían la mitad más uno de los presentes, o que absolutamente todos dijeran que sí.</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value">Se requiere el <strong>75% del total</strong> (unos 14 de 18 departamentos si valen igual).</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Si no se junta el 75% ese día, hay <strong>30 días más</strong> para recoger firmas de quienes no fueron.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-4">
+                        <span class="accordion-header-left"><span class="badge-id warn">Falta regla</span><span class="accordion-title">4. ¿Podemos hacer la reunión por Zoom o videollamada?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-4">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">No decían nada porque antes no existían las videollamadas.</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value">Sí se puede, si está en el reglamento o lo aprueban <strong>2 de cada 3</strong> (66.6%), con cámara encendida y grabación.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Para que una reunión en línea valga, debe quedar grabada y verse claramente quién vota.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-5">
+                        <span class="accordion-header-left"><span class="badge-id">Riesgo legal</span><span class="accordion-title">5. ¿Cuánto interés se puede cobrar si alguien se atrasa?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-5">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Ponían multas o intereses exagerados (por ejemplo, 10% o 15% cada mes).</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value">Solo hasta el promedio que cobran los dos bancos más grandes del país.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Si el cobro es excesivo, un juez lo recorta por considerarlo injusto.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-6">
+                        <span class="accordion-header-left"><span class="badge-id warn">Cuidado</span><span class="accordion-title">6. ¿Cuándo se puede demandar a alguien que no paga?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-6">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Intentaban demandar a los 30 días o solo con la firma del administrador.</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley de Jalisco</div>
+                                <div class="subcard-value">Después de <strong>90 días de atraso</strong> y con firma del <strong>Administrador y Presidente del Consejo</strong>.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Si falta una de las dos firmas o no han pasado 90 días, el juez rechaza la demanda.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button type="button" class="accordion-header" aria-expanded="false" aria-controls="punto-7">
+                        <span class="accordion-header-left"><span class="badge-id">Ilegal</span><span class="accordion-title">7. ¿Se le puede cortar el agua o impedir la entrada al que debe?</span></span>
+                        <span class="accordion-chevron" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+                    </button>
+                    <div class="accordion-body" id="punto-7">
+                        <div class="subcards-grid">
+                            <div class="subcard">
+                                <div class="subcard-label">Reglamentos antiguos</div>
+                                <div class="subcard-value">Permitían cortar agua, gas o bloquear el acceso a la casa/departamento.</div>
+                            </div>
+                            <div class="subcard">
+                                <div class="subcard-label">Qué dice la ley y la Constitución</div>
+                                <div class="subcard-value"><strong>Está totalmente prohibido.</strong> Viola derechos humanos básicos.</div>
+                            </div>
+                            <div class="subcard subcard-full answer">
+                                <div class="subcard-label">En palabras simples</div>
+                                <div class="subcard-value">Sí se puede restringir el uso de amenidades (ej. alberca o terraza), pero nunca el agua ni entrar a tu casa.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="apartado-04" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group"><span class="title-accent-bar"></span><h2 class="card-title">¿Cómo Funcionan las Asambleas? (Sin Rollos)</h2></div>
+                <span class="section-tag">APARTADO 04</span>
+            </div>
+            <p class="section-intro">Imagina que el condominio es un equipo de 18 vecinos (de la UP1 a la UP18). La asamblea es simplemente la reunión donde todos decidimos qué hacer con nuestro dinero y nuestras reglas.</p>
+            <div class="roadmap-grid">
+                <div class="roadmap-step"><h3 class="step-title">Reunión Normal (Ordinaria)</h3><p class="step-desc">Es la reunión que se hace <strong>una vez al año</strong> para revisar en qué se gastó el dinero, elegir quién administra y fijar cuánto se va a pagar el siguiente año.</p><span class="tag-pill">Aviso: 15 días antes</span></div>
+                <div class="roadmap-step"><h3 class="step-title">Reunión Especial (Extraordinaria)</h3><p class="step-desc">Se hace solo para <strong>temas grandes o urgentes</strong>, como cambiar el reglamento, hacer obras nuevas o decidir qué hacer con un vecino muy moroso.</p><span class="tag-pill">Aviso: 20 días antes</span></div>
+                <div class="roadmap-step"><h3 class="step-title">Solo se vota lo avisado</h3><p class="step-desc">No se valen sorpresas. Si un tema no venía escrito en la invitación (el "orden del día"), <strong>no se puede aprobar</strong> ese día, salvo que estén presentes los 18 vecinos.</p><span class="tag-pill">Regla de oro</span></div>
+            </div>
+            <div class="units-box">
+                <h3>¿Cuántos vecinos necesitamos? (Ejemplo con 18 unidades)</h3>
+                <div class="units-toggle">
+                    <button type="button" class="units-btn" data-mode="ordinaria">Reunión Normal (51%)</button>
+                    <button type="button" class="units-btn" data-mode="extraordinaria">Cambiar Reglamento (75%)</button>
+                    <button type="button" class="units-btn" data-mode="virtual">Hacerla en Zoom (66%)</button>
+                </div>
+                <div class="units-grid" id="units-grid" aria-hidden="true"></div>
+                <p class="units-caption" id="units-caption" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="apartado-05" class="card-presentation">
+            <div class="card-header">
+                <div class="card-title-group"><span class="title-accent-bar"></span><h2 class="card-title">Los 4 Pasos de una Buena Reunión</h2></div>
+                <span class="section-tag">APARTADO 05</span>
+            </div>
+            <p class="section-intro">En resumen, así funciona una reunión de principio a fin.</p>
+            <div class="roadmap-grid">
+                <div class="roadmap-step"><span class="step-number">01</span><h3 class="step-title">Te avisan con tiempo</h3><p class="step-desc">Te llega la invitación 15 o 20 días antes con la lista exacta de temas a tratar.</p></div>
+                <div class="roadmap-step"><span class="step-number">02</span><h3 class="step-title">Contamos asistencia</h3><p class="step-desc">Si no llega la mayoría, no pasa nada: se vuelve a citar entre 7 y 15 días después.</p></div>
+                <div class="roadmap-step"><span class="step-number">03</span><h3 class="step-title">Votamos claro</h3><p class="step-desc">Cada quien vota según su porcentaje en la escritura. Si faltaron vecinos en un cambio de reglamento, tienen 30 días para firmar.</p></div>
+                <div class="roadmap-step"><span class="step-number">04</span><h3 class="step-title">Se guarda en papel</h3><p class="step-desc">Lo acordado se anota en un acta. Si se cambió el reglamento, se lleva con notario para que nos proteja a todos.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logos-stack">
+                <div class="logo-wrapper">
+                    <img src="logo.png" alt="DOXUS" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="rounded logo-fallback footer-logo-fallback" style="display:none;">D</div>
+                </div>
+                <div class="logo-wrapper">
+                    <img src="logo-coparmex-blanco.png" alt="COPARMEX" class="partner-logo-footer" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                    <span class="partner-badge-fallback" style="display:none;">COPARMEX</span>
+                </div>
+            </div>
+            <div class="footer-texts">
+                <div class="footer-signature">MAXIMILIANO ARÉCHIGA-MORALES</div>
+                <div class="footer-copyright">© 2026 DOXUS - TODOS LOS DERECHOS RESERVADOS</div>
+                <p class="footer-disclaimer">
+                    LA INFORMACIÓN PRESENTADA AQUÍ ES UN RESUMEN GENERAL DE LA OPERACIÓN QUE FUE REFERIDA PARA SU REVISIÓN. SE RECOMIENDA CONSULTAR CADA CONTRATO RELACIONADO Y COMENTAR CON EL PROFESIONISTA DE SU CONFIANZA EL ALCANCE DE LAS DECISIONES.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var CLAVE = 'marnegro';
+            var GUARDADO = 'doxus_marnegro_unlocked';
+            var lock = document.getElementById('lock-screen');
+            var input = document.getElementById('lock-password');
+            var error = document.getElementById('lock-error');
+
+            // La página queda inerte (sin foco ni desplazamiento) hasta que se abre
+            var resto = Array.prototype.filter.call(document.body.children, function (el) {
+                return el !== lock && el.tagName !== 'SCRIPT';
+            });
+            function bloquear(si) {
+                resto.forEach(function (el) { el.inert = si; });
+                document.body.style.overflow = si ? 'hidden' : '';
+                lock.classList.toggle('unlocked', !si);
+            }
+            var abierta = false;
+            try { abierta = sessionStorage.getItem(GUARDADO) === 'true'; } catch (e) {}
+            bloquear(!abierta);
+
+            document.getElementById('lock-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                // Sin distinguir mayúsculas: el teclado del celular suele ponerlas solo
+                if (input.value.trim().toLowerCase() === CLAVE) {
+                    error.textContent = '';
+                    try { sessionStorage.setItem(GUARDADO, 'true'); } catch (e2) {}
+                    input.blur();
+                    bloquear(false);
+                } else {
+                    error.textContent = 'Contraseña incorrecta. Intenta de nuevo.';
+                    input.focus();
+                    input.select();
+                }
+            });
+
+            // Acordeón: solo un punto abierto a la vez
+            var items = document.querySelectorAll('.accordion-item');
+            items.forEach(function (item) {
+                var header = item.querySelector('.accordion-header');
+                header.addEventListener('click', function () {
+                    var abrir = !item.classList.contains('open');
+                    var antes = header.getBoundingClientRect().top;
+                    items.forEach(function (otro) {
+                        var si = otro === item && abrir;
+                        otro.classList.toggle('open', si);
+                        otro.querySelector('.accordion-header').setAttribute('aria-expanded', String(si));
+                    });
+                    // Que el punto tocado no se mueva al cerrarse el de arriba
+                    window.scrollBy({ top: header.getBoundingClientRect().top - antes, behavior: 'instant' });
+                });
+            });
+
+            // Votos necesarios sobre 18 unidades
+            var grid = document.getElementById('units-grid');
+            var caption = document.getElementById('units-caption');
+            var botones = document.querySelectorAll('.units-btn');
+            for (var i = 1; i <= 18; i++) {
+                var tile = document.createElement('div');
+                tile.className = 'unit-tile';
+                tile.textContent = 'UP' + i;
+                grid.appendChild(tile);
+            }
+            const modes = {
+                ordinaria: {
+                    count: 10,
+                    text: 'Para empezar una <strong>Reunión Normal</strong> en el primer intento necesitamos al menos <strong>10 de 18</strong> unidades (si todas valen igual). Una vez adentro, gana la mitad más uno de los presentes.'
+                },
+                extraordinaria: {
+                    count: 14,
+                    text: 'Para <strong>cambiar el reglamento</strong> necesitamos el 75% del total, es decir, al menos <strong>14 de 18</strong> unidades (si todas valen igual). Si ese día no llegan 14, tenemos 30 días extra para juntar sus firmas.'
+                },
+                virtual: {
+                    count: 12,
+                    text: 'Para hacer una reunión por <strong>videollamada (Zoom/Meet)</strong> si no está en el reglamento, necesitamos que al menos <strong>12 de 18</strong> unidades (66.6%) lo aprueben y grabemos toda la sesión.'
+                }
+            };
+            function mostrar(modo) {
+                Array.prototype.forEach.call(grid.children, function (t, n) { t.classList.toggle('needed', n < modes[modo].count); });
+                caption.innerHTML = modes[modo].text;
+                botones.forEach(function (b) {
+                    b.classList.toggle('active', b.dataset.mode === modo);
+                    b.setAttribute('aria-pressed', String(b.dataset.mode === modo));
+                });
+            }
+            botones.forEach(function (b) { b.addEventListener('click', function () { mostrar(b.dataset.mode); }); });
+            mostrar('ordinaria');
+        })();
+    </script>
+</body>
+</html>
